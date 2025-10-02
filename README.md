@@ -73,9 +73,37 @@ After about 30 seconds you should get a flashing yellow LED which indicates the 
 
 ## Configuration
 
-### Generating config files
+### Automated Setup (Recommended)
 
-There are two BASH scripts that generate the `openmiko.conf` and `wpa_supplicant.conf`. These are found in the `utilities` directory:
+The **[wyze-v2-setup.sh](/wyze-v2-setup.sh)** script provides a complete automated setup experience. It will:
+- Auto-detect your WiFi credentials from NetworkManager
+- Generate all necessary configuration files
+- Optionally configure SSH key-only authentication
+- Handle firmware binary preparation
+- Format and write directly to SD card
+
+**Quick start:**
+```bash
+./wyze-v2-setup.sh
+```
+
+**Advanced options:**
+```bash
+# Auto mode with all detections
+./wyze-v2-setup.sh --auto
+
+# Manual WiFi and SSH key-only
+./wyze-v2-setup.sh --ssid "MyWiFi" --password "pass" --ssh-key ~/.ssh/id_ed25519.pub
+
+# Specify SD card device
+./wyze-v2-setup.sh --auto --device /dev/sdb
+```
+
+Run `./wyze-v2-setup.sh --help` for all options.
+
+### Manual config generation
+
+Alternatively, there are two BASH scripts that generate the `openmiko.conf` and `wpa_supplicant.conf`. These are found in the `utilities` directory:
 - [openmiko-gen.sh](/utilities/openmiko-gen.sh)
 - [wpa-gen.sh](/utilities/wpa-gen.sh)
 
